@@ -15,7 +15,13 @@ var mist1,mist2,mist3,mist4,mist5;
 var star:BGSprite;
 var colorShader;
 function onCreate(){
-	var limoSunset:BGSprite = new BGSprite("stages/limo/erect/limoSunset", -120, -50, 0.1, 0.1);
+	var solidCover:FlxSprite = new FlxSprite(-5000, -3000).makeGraphic(1, 1, 0xFFFFFFFF);
+	solidCover.scale.set(10000, 10000);
+	solidCover.updateHitbox();
+	solidCover.scrollFactor.set();
+	insert(members.indexOf(gfGroup), solidCover);
+
+	var limoSunset:BGSprite = new BGSprite("stages/limo/erect/limoSunset", -625, -550, 0.1, 0.1);
 	insert(members.indexOf(gfGroup), limoSunset);
 	
 		
