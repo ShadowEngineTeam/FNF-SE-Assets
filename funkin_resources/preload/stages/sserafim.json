@@ -8,5 +8,8 @@
 	"camera_boyfriend": [-100, -100],
 	"camera_opponent": [150, -100],
 	"camera_girlfriend": [0, 0],
-	"camera_speed": 1
+	"camera_speed": 1,
+	"preload": {
+		"characters": ["sserafim-yunjin", "sserafim-chaewon", "sserafim-eunchae"]
+	}
 }
