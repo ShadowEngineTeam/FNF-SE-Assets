@@ -691,13 +691,14 @@ function cutsceneTimer(time:Float, callback) {
 	cutsceneTimers.push(timer);
 	return timer;
 }
-function addSkipText() {
-	skipText = new FlxText(936, 618, 0, 'Skip [ ' + InputFormatter.getKeyName(ClientPrefs.keyBinds.get('accept')[0]) + ' ]', 20);
-	#if FEATURE_MOBILE_CONTROLS
-	skipText.text = 'Skip [ Tap ]';
-	#end
-	skipText.setFormat(Paths.font("vcr.ttf"), 40, FlxColor.WHITE, "right", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+function setSkipLabel(touch:Bool) {
+	skipText.text = touch ? 'Skip [ Tap ]' : 'Skip [ ' + InputFormatter.getKeyName(ClientPrefs.keyBinds.get('accept')[0]) + ' ]';
 	skipText.x = FlxG.width - 40 - skipText.width;
+}
+function addSkipText() {
+	skipText = new FlxText(936, 618, 0, '', 20);
+	skipText.setFormat(Paths.font("vcr.ttf"), 40, FlxColor.WHITE, "right", FlxTextBorderStyle.OUTLINE, FlxColor.BLACK);
+	setSkipLabel(false);
 	skipText.scrollFactor.set();
 	skipText.borderSize = 2;
 	skipText.alpha = 0;
@@ -709,13 +710,16 @@ function checkSkip() {
 	if (!cutscenePlaying || cutsceneSkipped) return;
 
 	var pressed = controls.ACCEPT;
+	var tapped = false;
 	#if FEATURE_MOBILE_CONTROLS
 	for (touch in FlxG.touches.list)
-		if (touch.justPressed) pressed = true;
+		if (touch.justPressed) tapped = true;
 	#end
-	if (!pressed) return;
+	if (!pressed && !tapped) return;
 
 	if (!canSkipCutscene) {
+		// The hint names what was pressed, as the web build has both a keyboard and touch
+		setSkipLabel(tapped && !pressed);
 		FlxTween.tween(skipText, {alpha: 1}, 0.5, {ease: FlxEase.quadOut});
 		new FlxTimer().start(0.5, (_) -> canSkipCutscene = true);
 		return;
