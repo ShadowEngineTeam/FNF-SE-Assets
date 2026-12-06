@@ -31,7 +31,7 @@
 	"hiddenUntilUnlocked": false,
 	"hideFreeplay": false,
 	"weekBackground": "",
-	"difficulties": ["easy", "normal", "hard", "erect", "nightmare"],
+	"difficulties": ["easy", "normal", "hard"],
 	"weekCharacters": [
 		"tankman",
 		"bf",

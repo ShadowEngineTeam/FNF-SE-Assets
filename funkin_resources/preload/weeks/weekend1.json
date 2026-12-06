@@ -42,9 +42,7 @@
 	"weekBackground": "",
 	"difficulties": ["easy",
 		"normal",
-		"hard",
-		"erect",
-		"nightmare"],
+		"hard"],
 	"weekCharacters": [
 		"darnell",
 		"pico-playable",
