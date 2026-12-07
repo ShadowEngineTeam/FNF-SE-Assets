@@ -16,7 +16,8 @@
 				146,
 				113,
 				253
-			]
+			],
+			["easy", "normal", "hard"]
 		],
 		[
 			"stress",
@@ -25,13 +26,14 @@
 				146,
 				113,
 				253
-			]
+			],
+			["easy", "normal", "hard"]
 		]
 	],
 	"hiddenUntilUnlocked": false,
 	"hideFreeplay": false,
 	"weekBackground": "",
-	"difficulties": ["easy", "normal", "hard"],
+	"difficulties": ["easy", "normal", "hard", "erect", "nightmare"],
 	"weekCharacters": [
 		"tankman",
 		"bf",

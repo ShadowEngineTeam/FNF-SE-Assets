@@ -16,7 +16,8 @@
 				115,
 				94,
 				176
-			]
+			],
+			["easy", "normal", "hard"]
 		],
 		[
 			"2hot",
@@ -25,7 +26,8 @@
 				115,
 				94,
 				176
-			]
+			],
+			["easy", "normal", "hard"]
 		],
 		[
 			"blazin",
@@ -34,15 +36,14 @@
 				115,
 				94,
 				176
-			]
+			],
+			["easy", "normal", "hard"]
 		]
 	],
 	"hiddenUntilUnlocked": false,
 	"hideFreeplay": false,
 	"weekBackground": "",
-	"difficulties": ["easy",
-		"normal",
-		"hard"],
+	"difficulties": ["easy", "normal", "hard", "erect", "nightmare"],
 	"weekCharacters": [
 		"darnell",
 		"pico-playable",

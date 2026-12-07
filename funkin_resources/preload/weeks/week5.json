@@ -13,17 +13,14 @@
 		[
 			"winter-horrorland",
 			"monster",
-			[
-		243,
-		255,
-		110
-	]
+			[243, 255, 110],
+			["easy", "normal", "hard"]
 		]
 	],
 	"hiddenUntilUnlocked": false,
 	"hideFreeplay": false,
 	"weekBackground": "",
-	"difficulties": ["easy", "normal", "hard"],
+	"difficulties": ["easy", "normal", "hard", "erect", "nightmare"],
 	"weekCharacters": [
 		"parents-xmas",
 		"bf",

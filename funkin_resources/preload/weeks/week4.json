@@ -25,15 +25,14 @@
 				216,
 				85,
 				142
-			]
+			],
+			["easy", "normal", "hard"]
 		]
 	],
 	"hiddenUntilUnlocked": false,
 	"hideFreeplay": false,
 	"weekBackground": "",
-	"difficulties": ["easy",
-		"normal",
-		"hard"],
+	"difficulties": ["easy", "normal", "hard", "erect", "nightmare"],
 	"weekCharacters": [
 		"mom",
 		"bf",
