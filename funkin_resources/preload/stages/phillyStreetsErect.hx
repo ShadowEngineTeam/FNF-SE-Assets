@@ -110,7 +110,7 @@ function onCreate(){
 	
 	
 	casingGroup = new FlxSpriteGroup(2200, 900);
-	add(casingGroup);
+	insert(Std.int(Math.min(members.indexOf(boyfriendGroup), members.indexOf(dadGroup))), casingGroup);
 	
 	spraycanAtlas = new FlxAnimate(910, 495);
 	spraycanAtlas.frames = Paths.getTextureAtlas("stages/phillyStreets/spraycanAtlas");

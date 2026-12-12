@@ -2,9 +2,9 @@ import psychlua.LuaUtils;
 var start = false;
 function onEndSong(){
 	// had to sperate:sob:
-	if (!PlayState.isStoryMode) return;
+	if (!PlayState.isStoryMode || PlayState.chartingMode) return;
 	if (start) return;
-	game.startVideo("blazinCutscene");
 	start = true;
-	return LuaUtils.Function_Stop;
+	if (game.startVideo("blazinCutscene", false, true, false, true, false) != null)
+		return LuaUtils.Function_Stop;
 }

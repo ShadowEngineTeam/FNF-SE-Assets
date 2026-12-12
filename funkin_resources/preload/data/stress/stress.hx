@@ -1,9 +1,9 @@
 var videoStart = false;
-var story = !PlayState.seenCutscene && PlayState.isStoryMode;
+var story = !PlayState.seenCutscene && PlayState.isStoryMode && !PlayState.chartingMode && PlayState.SONG.variant != "pico";
 function onStartCountdown() {
 	if (!videoStart && story) {
-		game.startVideo("stressCutscene");
 		videoStart = true;
-		return Function_Stop;
+		if (game.startVideo("stressCutscene", false, true, false, true, false) != null)
+			return Function_Stop;
 	}
 }

@@ -4,16 +4,16 @@ var videoStart = false;
 var cutsceneStart = false;
 var allowToStart = !PlayState.seenCutscene;
 function onStartCountdown() {
-	if (!PlayState.isStoryMode) return;
+	if (!PlayState.isStoryMode || PlayState.chartingMode) return;
 	if (allowToStart) {
 		if (!videoStart) {
-			game.startVideo("darnellCutscene");
-			game.inCutscene = true;
 			videoStart = true;
-			return LuaUtils.Function_Stop;
+			if (game.startVideo("darnellCutscene", false, true, false, true, false) != null)
+				return LuaUtils.Function_Stop;
 		}
 		if (!cutsceneStart) {
 			cutsceneStart = true;
+			game.inCutscene = true;
 			startCutscene();
 			return LuaUtils.Function_Stop;
 		}

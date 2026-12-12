@@ -1,9 +1,9 @@
 var videoStart = false;
-var story = !PlayState.seenCutscene && PlayState.isStoryMode;
+var story = !PlayState.seenCutscene && PlayState.isStoryMode && !PlayState.chartingMode;
 function onStartCountdown() {
 	if (!videoStart && story) {
-		game.startVideo("gunsCutscene");
 		videoStart = true;
-		return Function_Stop;
+		if (game.startVideo("gunsCutscene", false, true, false, true, false) != null)
+			return Function_Stop;
 	}
 }

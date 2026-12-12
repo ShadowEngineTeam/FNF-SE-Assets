@@ -73,16 +73,15 @@ function onCreate() {
 var start = false;
 var seen = !PlayState.seenCutscene;
 function onStartCountdown() {
-	if (!start && seen && PlayState.isStoryMode) {
+	var picoIntro:Bool = PlayState.SONG.variant == "pico" && (songName == "senpai" || songName == "roses");
+	if (!start && seen && PlayState.isStoryMode && !PlayState.chartingMode && !picoIntro) {
+		start = true;
+		var hook:String = songName == "senpai" ? "startConversationFadeIn" : "startConversation";
+		if (game.callOnScripts(hook) != true) return;
 		if (songName.toLowerCase() == "roses") {
 			FlxG.sound.play(Paths.sound("dialogue/roses/angry-appear"));
 			HapticUtil.vibrate(0.1, 0.5, 1, 1);
 		}
-		if (songName.toLowerCase() == "senpai")
-			game.callOnScripts("startConversationFadeIn");
-		else
-			game.callOnScripts("startConversation");
-		start = true;
 		return Function_Stop;
 	}
 }

@@ -45,13 +45,13 @@ function importBox(name) {
 	boxArray.push({name: name, sprite: c,json:json});
 }
 function startConversation(?dialogueFile:String = "dialogue") {
-	if (dialogueFile == null) dialogueFile = "dialogue";
-	new FlxTimer().start(1, function()startDialogue());
-	loadFile(dialogueFile + (game.isErect ? "-erect" :  ""));
+	if (!loadConversation(dialogueFile)) return false;
+	new FlxTimer().start(1, function(_) startDialogue());
+	return true;
 }
 // Senpai's intro: black, then the game camera fades in before the conversation
 function startConversationFadeIn(?dialogueFile:String = "dialogue") {
-	if (dialogueFile == null) dialogueFile = "dialogue";
+	if (!loadConversation(dialogueFile)) return false;
 	var black = new FlxSprite(-20, -20).makeGraphic(Std.int(FlxG.width * 1.5), Std.int(FlxG.height * 1.5), FlxColor.BLACK);
 	black.cameras = [camOther];
 	add(black);
@@ -60,7 +60,14 @@ function startConversationFadeIn(?dialogueFile:String = "dialogue") {
 		black.destroy();
 		RetroCameraFade.fadeBlack(game.camGame, 12, 2);
 	});
-	new FlxTimer().start(1.25, function(_) startConversation(dialogueFile));
+	new FlxTimer().start(2.25, function(_) startDialogue());
+	return true;
+}
+function loadConversation(?dialogueFile:String) {
+	if (dialogueList != null) return false;
+	if (dialogueFile == null) dialogueFile = "dialogue";
+	if (game.isErect && loadFile(dialogueFile + "-erect")) return true;
+	return loadFile(dialogueFile);
 }
 function startDialogue() {
 	starting = true;
@@ -79,10 +86,11 @@ function loadFile(path) {
 		file = Paths.getTextFromFile("data/" + PlayState.SONG.song + "/" + path + "-censored.json");
 	if (file == null)
 		file = Paths.getTextFromFile("data/" + PlayState.SONG.song + "/" + path + ".json");
-	if (file == null) return;
+	if (file == null) return false;
 	var boxed = [];
 	var character = [];
 	file = Json.parse(file);
+	if (file.dialogue == null || file.dialogue.length == 0) return false;
 
 	fadeTime.bg = file.backdrop.fadeTime;
 	fadeTime.music = file.music.fadeTime;
@@ -128,6 +136,7 @@ function loadFile(path) {
 		FlxG.sound.music.pause();
 		hasMusic = true;
 	}
+	return true;
 }
 var current = 0;
 var end = false;

@@ -1,6 +1,7 @@
 import backend.HapticUtil;
 import backend.MusicBeatSubstate;
 import substates.GameOverSubstate;
+import flixel.tweens.FlxEase;
 
 var state = null;
 var explode = false;
@@ -23,6 +24,7 @@ function onGameOver()
 }
 
 var signalSound;
+var signalFade;
 
 function onGameOverStart()
 {
@@ -50,7 +52,7 @@ function onGameOverStart()
 	}
 	else
 	{
-		signalSound = FlxG.sound.load(Paths.sound('phillyStreets/singed_loop'), 1, true);
+		signalSound = FlxG.sound.load(Paths.sound('phillyStreets/singed_loop'), 0, true);
 		signalSound.pause();
 	}
 }
@@ -58,11 +60,16 @@ function onGameOverStart()
 function onGameOverMusicStart()
 {
 	if (signalSound != null)
+	{
 		signalSound.play();
+		signalFade = FlxTween.tween(signalSound, {volume: 1}, 12, {ease: FlxEase.cubeIn});
+	}
 }
 
 function onGameOverConfirm()
 {
+	if (signalFade != null)
+		signalFade.cancel();
 	if (signalSound != null)
 		signalSound.stop();
 }

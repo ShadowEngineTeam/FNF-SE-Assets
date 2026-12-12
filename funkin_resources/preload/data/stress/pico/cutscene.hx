@@ -3,16 +3,16 @@ var canPlayVideo = !PlayState.seenCutscene && !PlayState.chartingMode;
 function onStartCountdown() {
 	
 	if (!videoStart && canPlayVideo) {
-		game.startVideo("stressPicoCutscene");
 		videoStart = true;
-		return Function_Stop;
+		if (game.startVideo("stressPicoCutscene", false, true, false, true, false) != null)
+			return Function_Stop;
 	}
 }
 var endCutsceneStart = false;
 function onEndSong(){
-	if (!endCutsceneStart){
-		startEndCutscene();
+	if (!endCutsceneStart && !PlayState.chartingMode){
 		endCutsceneStart = true;
+		startEndCutscene();
 		return Function_Stop;
 	}
 }

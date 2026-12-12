@@ -5,10 +5,10 @@ function onCreate(){
 var start = false;
 var seen = !PlayState.seenCutscene;
 function onStartCountdown() {
-	if (!start && seen) {
-		game.callOnScripts("startConversationFadeIn", ["pico/dialogue"]);
+	if (!start && seen && !PlayState.chartingMode) {
 		start = true;
-		return Function_Stop;
+		if (game.callOnScripts("startConversationFadeIn", ["pico/dialogue"]) == true)
+			return Function_Stop;
 	}
 }
 function onNextDialogue(id){

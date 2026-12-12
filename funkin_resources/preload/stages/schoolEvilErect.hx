@@ -60,6 +60,7 @@ var trandomf = false;
 var start = false;
 var seen = !PlayState.seenCutscene;
 function onStartCountdown() {
+	if (PlayState.chartingMode) return;
 	if (!trandomf && seen && PlayState.isStoryMode){
 		camHUD.visible = false;
 		trandomf = true;
@@ -108,9 +109,10 @@ function onStartCountdown() {
 		return Function_Stop;
 	}
 	if (!start && seen && PlayState.isStoryMode) {
-		game.callOnScripts("startConversation");
 		start = true;
-		return Function_Stop;
+		if (game.callOnScripts("startConversation") == true)
+			return Function_Stop;
+		camHUD.visible = true;
 	}
 }
 function onUpdatePost(e){
