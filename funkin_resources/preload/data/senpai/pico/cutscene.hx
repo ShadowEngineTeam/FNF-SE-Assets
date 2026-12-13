@@ -1,13 +1,10 @@
 
-function onCreate(){
-	game.startHScriptsNamed("stages/props/DialoguePixel");
-}
 var start = false;
 var seen = !PlayState.seenCutscene;
 function onStartCountdown() {
 	if (!start && seen && !PlayState.chartingMode) {
 		start = true;
-		if (game.callOnScripts("startConversationFadeIn", ["pico/dialogue"]) == true)
+		if (game.startDialogue("pico/dialogue", null, true))
 			return Function_Stop;
 	}
 }

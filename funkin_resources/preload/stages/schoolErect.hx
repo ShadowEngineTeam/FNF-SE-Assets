@@ -66,7 +66,6 @@ function onCreate() {
 			//bgGurl.animation.addByIndices('danceLeft', 'BG fangirls dissuaded', CoolUtil.numberArray(14), "", 24, false);
 			//bgGurl.animation.addByIndices('danceRight', 'BG fangirls dissuaded', CoolUtil.numberArray(30, 15), "", 24, false);
 	}
-	game.startHScriptsNamed("stages/props/DialoguePixel");
 	game.startHScriptsNamed("stages/props/pixel");
 	//bgGurl.animation.play("danceLeft");
 }
@@ -76,8 +75,7 @@ function onStartCountdown() {
 	var picoIntro:Bool = PlayState.SONG.variant == "pico" && (songName == "senpai" || songName == "roses");
 	if (!start && seen && PlayState.isStoryMode && !PlayState.chartingMode && !picoIntro) {
 		start = true;
-		var hook:String = songName == "senpai" ? "startConversationFadeIn" : "startConversation";
-		if (game.callOnScripts(hook) != true) return;
+		if (!game.startDialogue("dialogue", null, songName == "senpai")) return;
 		if (songName.toLowerCase() == "roses") {
 			FlxG.sound.play(Paths.sound("dialogue/roses/angry-appear"));
 			HapticUtil.vibrate(0.1, 0.5, 1, 1);

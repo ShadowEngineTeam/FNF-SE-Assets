@@ -49,7 +49,6 @@ function onCreate() {
 		obj.shader = shader;
 	}
 	game.startHScriptsNamed("stages/props/pixel");
-	game.startHScriptsNamed("stages/props/DialoguePixel");
 }
 var trandomf = false;
 var start = false;
@@ -104,7 +103,7 @@ function onStartCountdown() {
 	}
 	if (!start && seen && PlayState.isStoryMode) {
 		start = true;
-		if (game.callOnScripts("startConversation") == true)
+		if (game.startDialogue("dialogue"))
 			return Function_Stop;
 		camHUD.visible = true;
 	}
