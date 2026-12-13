@@ -8,5 +8,8 @@
 	"opponent": [280, 400],
 	"hide_girlfriend": false,
 	"camera_girlfriend": [240, 340],
-	"camera_speed": 1
+	"camera_speed": 1,
+	"preload": {
+		"sounds": ["dialogue/roses/angry-appear"]
+	}
 }

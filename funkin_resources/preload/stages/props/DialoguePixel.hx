@@ -1,7 +1,7 @@
 import effects.RetroCameraFade;
+import backend.PixelDialogue;
 import flixel.addons.text.FlxTypeText;
 import flixel.addons.display.FlxBackdrop;
-import haxe.Json;
 import backend.EaseUtil;
 import flixel.text.FlxTextBorderStyle;
 import animate.FlxAnimate;
@@ -14,6 +14,8 @@ var fadeTime = {
 };
 var starting = false;
 var dialogueEnd = false;
+var textStarted = false;
+var lineSpeed:Float = 1;
 var endType = "fade";
 var boxArray = [];
 var charArray = [];
@@ -21,9 +23,9 @@ var dialogueList = null;
 var bgGraphic;
 var hasMusic = false;
 function importCharacter(name) {
-	if (Paths.getTextFromFile("images/dialogueCharacter/" + name + ".json") == null) return;
+	var json = PixelDialogue.readGraphic(name);
+	if (json == null) return;
 	var c = new Character(0, 0, "blank");
-	var json = Json.parse(Paths.getTextFromFile("images/dialogueCharacter/" + name + ".json"));
 	c.loadCharacterFile(json);
 	c.cameras = [camOther];
 	add(c);
@@ -33,9 +35,9 @@ function importCharacter(name) {
 	charArray.push({name: name, sprite: c,json:json});
 }
 function importBox(name) {
-	if (Paths.getTextFromFile("images/dialogueCharacter/box/" + name + ".json") == null) return;
+	var json = PixelDialogue.readGraphic(name, true);
+	if (json == null) return;
 	var c = new Character(0, 0, "blank");
-	var json = Json.parse(Paths.getTextFromFile("images/dialogueCharacter/box/" + name + ".json"));
 	c.loadCharacterFile(json);
 	c.cameras = [camOther];
 	add(c);
@@ -58,43 +60,35 @@ function startConversationFadeIn(?dialogueFile:String = "dialogue") {
 	new FlxTimer().start(0.25, function(_) {
 		remove(black);
 		black.destroy();
-		RetroCameraFade.fadeBlack(game.camGame, 12, 2);
+		RetroCameraFade.fadeBlack(game.camGame, 12, 2, startDialogue);
 	});
-	new FlxTimer().start(2.25, function(_) startDialogue());
 	return true;
 }
 function loadConversation(?dialogueFile:String) {
 	if (dialogueList != null) return false;
-	if (dialogueFile == null) dialogueFile = "dialogue";
-	if (game.isErect && loadFile(dialogueFile + "-erect")) return true;
-	return loadFile(dialogueFile);
+	var data = PixelDialogue.readConversation(PlayState.SONG.song, dialogueFile ?? "dialogue", game.isErect);
+	if (data == null) return false;
+	loadFile(data);
+	game.inCutscene = true;
+	game.camHUD.visible = false;
+	return true;
 }
 function startDialogue() {
 	starting = true;
-	game.camHUD.visible = false;
 	FlxTween.tween(bgGraphic, {alpha: fadeTime.alpha}, fadeTime.bg, {ease: EaseUtil.stepped(10)});
 	if (hasMusic) {
-		FlxG.sound.music.play();
-		FlxG.sound.music.fadeOut(fadeTime.music, 1);
+		FlxG.sound.music.fadeIn(fadeTime.music, 0, 1);
 	}
 	nextDialogue();
 	game.callOnScripts("onDialogueStart");
 }
-function loadFile(path) {
-	var file = null;
-	if (!ClientPrefs.data.naughtyness)
-		file = Paths.getTextFromFile("data/" + PlayState.SONG.song + "/" + path + "-censored.json");
-	if (file == null)
-		file = Paths.getTextFromFile("data/" + PlayState.SONG.song + "/" + path + ".json");
-	if (file == null) return false;
+function loadFile(file) {
 	var boxed = [];
 	var character = [];
-	file = Json.parse(file);
-	if (file.dialogue == null || file.dialogue.length == 0) return false;
 
 	fadeTime.bg = file.backdrop.fadeTime;
 	fadeTime.music = file.music.fadeTime;
-	fadeTime.outro = file.outro.fadeTime;
+	fadeTime.end = file.outro.fadeTime;
 	bgGraphic = new FlxBackdrop();
 	switch (file.backdrop.type) {
 		case "solid":
@@ -136,7 +130,6 @@ function loadFile(path) {
 		FlxG.sound.music.pause();
 		hasMusic = true;
 	}
-	return true;
 }
 var current = 0;
 var end = false;
@@ -159,9 +152,9 @@ function onUpdate() {
 			else
 				FlxG.sound.play(Paths.sound('weeb/textboxClick'), 0.8);
 			if (dialogueList.length <= 0) {
+				starting = false;
 				dialogueList = null;
 				if (hasMusic) FlxG.sound.music.fadeOut(fadeTime.end, 0);
-				game.inCutscene = false;
 				for (i in boxArray) {
 					i.sprite.playAnim("exit");
 				}
@@ -177,8 +170,8 @@ function onUpdate() {
 					}});
 				new FlxTimer().start(fadeTime.end + 0.2,
 					function() {
-						game.startCountdown();
 						game.camHUD.visible = true;
+						game.startCountdown();
 					});
 				game.callOnScripts("onDialogueEnd");
 				return;
@@ -188,11 +181,17 @@ function onUpdate() {
 				nextDialogue();
 				for (i in boxArray) i.sprite.playAnim("click");
 			} else {
+				beginLineText();
 				swagDialogue.skip();
 				dialogueEnd = true;
 			}
 		}
 	}
+}
+function beginLineText() {
+	if (textStarted || swagDialogue == null) return;
+	textStarted = true;
+	swagDialogue.start(lineSpeed > 0 ? 0.04 / lineSpeed : 0, true);
 }
 function nextDialogue() {
 	var dialogue = dialogueList.shift();
@@ -204,7 +203,11 @@ function nextDialogue() {
 		index += 1;
 	}
 	dialogueEnd = false;
+	textStarted = false;
+	lineSpeed = dialogue.speed != null ? dialogue.speed : 1;
+	curBox = null;
 	swagDialogue.resetText(text);
+	swagDialogue.completeCallback = () -> dialogueEnd = true;
 	for (i in charArray) {
 		i.sprite.alpha = 0;
 		if (i.name == dialogue.speaker) {
@@ -219,14 +222,13 @@ function nextDialogue() {
 		if (i.name == dialogue.box) {
 			curBox = i;
 			i.sprite.alpha = 1;
-			i.sprite.anim.play(dialogue.boxAnimation);
+			i.sprite.anim.play(dialogue.boxAnimation, true);
 			updateSpritePositionOffset(i.sprite);
 			updateText(i.json.text, dialogue.sounds);
-			i.sprite.anim.onFinish.addOnce(function(animName) {
-				var speed:Float = dialogue.speed != null ? dialogue.speed : 1;
-				if (swagDialogue != null)
-					swagDialogue.start(speed > 0 ? 0.04 / speed : 0, true);
-			});
+			if (i.sprite.animation.curAnim == null || i.sprite.animation.curAnim.finished)
+				beginLineText();
+			else
+				i.sprite.anim.onFinish.addOnce(function(_) beginLineText());
 			i.sprite.anim.onFinish.add(function(animName) {
 				if ((animName == "click" || animName == "angrySenpai") && i.sprite.animOffsets.exists("next"))
 					i.sprite.playAnim("next");
@@ -239,6 +241,8 @@ function nextDialogue() {
 			}
 		}
 	}
+	if (curBox == null)
+		beginLineText();
 	game.callOnScripts("onNextDialogue",
 		[current]);
 	current += 1;
@@ -263,8 +267,9 @@ function updateText(file, ?lineSounds:Array<String>){
 }
 function updateSpritePositionOffset(sprite:Character){
 	var offset = [0,0];
+	var animationName = sprite.getAnimationName();
 	for (i in sprite.animationsArray){
-		if (i.anim == sprite.animation.curAnim.name){
+		if (i.anim == animationName){
 			offset = [i.offsets[0], i.offsets[1]];
 		}
 	}
