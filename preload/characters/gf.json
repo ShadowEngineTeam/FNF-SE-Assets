@@ -206,6 +206,18 @@
 			"isFrameLabel": false,
 			"name": "gf sad",
 			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				5,
+				-84
+			],
+			"anim": "duck",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF Duck",
+			"indices": []
 		}
 	],
 	"vocals_file": "gf",
