@@ -1,0 +1,5 @@
+{"ATLAS":{"SPRITES":[
+{"SPRITE":{"name":"18","x":0,"y":0,"w":3,"h":7,"rotated":false}},
+{"SPRITE":{"name":"19","x":5,"y":0,"w":3,"h":7,"rotated":false}}
+]},
+"meta":{"app":"Shadow Engine FLA conversion","version":"1","image":"spritemap2.png","format":"RGBA8888","size":{"w":8,"h":8},"resolution":"1"}}
