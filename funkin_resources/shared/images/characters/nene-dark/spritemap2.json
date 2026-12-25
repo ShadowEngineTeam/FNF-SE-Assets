@@ -1,0 +1,12 @@
+{"ATLAS":{"SPRITES":[
+{"SPRITE":{"name":"87","x":336,"y":666,"w":188,"h":156,"rotated":false}},
+{"SPRITE":{"name":"88","x":526,"y":666,"w":185,"h":153,"rotated":false}},
+{"SPRITE":{"name":"89","x":306,"y":455,"w":319,"h":207,"rotated":false}},
+{"SPRITE":{"name":"90","x":0,"y":666,"w":334,"h":191,"rotated":false}},
+{"SPRITE":{"name":"91","x":0,"y":455,"w":304,"h":209,"rotated":false}},
+{"SPRITE":{"name":"92","x":290,"y":237,"w":298,"h":211,"rotated":false}},
+{"SPRITE":{"name":"93","x":0,"y":237,"w":288,"h":216,"rotated":false}},
+{"SPRITE":{"name":"94","x":281,"y":0,"w":281,"h":232,"rotated":false}},
+{"SPRITE":{"name":"95","x":0,"y":0,"w":279,"h":235,"rotated":false}}
+]},
+"meta":{"app":"Shadow Engine FLA conversion","version":"1","image":"spritemap2.png","format":"RGBA8888","size":{"w":712,"h":860},"resolution":"1"}}

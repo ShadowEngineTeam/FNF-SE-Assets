@@ -243,6 +243,66 @@
 			"anim": "hey",
 			"indices": [],
 			"name": "Pico HEY!!"
+		},
+		{
+			"offsets": [
+				-59,
+				5
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "reload",
+			"indices": [],
+			"name": "Pico gun reload"
+		},
+		{
+			"offsets": [
+				58,
+				0
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "pissed",
+			"indices": [],
+			"name": "Pico Gets Pissed"
+		},
+		{
+			"offsets": [
+				241,
+				229
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "shootAndReturn",
+			"indices": [],
+			"name": "shoot and return"
+		},
+		{
+			"offsets": [
+				240,
+				230
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "shoot",
+			"indices": [],
+			"name": "shoot hip pico"
+		},
+		{
+			"offsets": [
+				-20,
+				37
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "hitCan",
+			"indices": [],
+			"name": "Pico hit spray can"
 		}
 	],
 	"vocals_file": "pico-playable",

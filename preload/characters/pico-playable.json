@@ -518,7 +518,8 @@
 		"characters/pico/death",
 		"characters/pico/explosion-death",
 		"characters/pico/playable-animations",
-		"characters/pico/basic-animations"
+		"characters/pico/basic-animations",
+		"characters/Pico_Censored"
 	],
 	"position": [
 		0,

@@ -1,0 +1,23 @@
+{"ATLAS":{"SPRITES":[
+{"SPRITE":{"name":"27","x":765,"y":1125,"w":85,"h":17,"rotated":false}},
+{"SPRITE":{"name":"28","x":852,"y":1125,"w":85,"h":17,"rotated":false}},
+{"SPRITE":{"name":"29","x":377,"y":1125,"w":125,"h":64,"rotated":false}},
+{"SPRITE":{"name":"30","x":0,"y":1125,"w":120,"h":77,"rotated":false}},
+{"SPRITE":{"name":"31","x":504,"y":1125,"w":130,"h":64,"rotated":false}},
+{"SPRITE":{"name":"32","x":939,"y":1125,"w":3,"h":7,"rotated":false}},
+{"SPRITE":{"name":"33","x":391,"y":334,"w":420,"h":271,"rotated":false}},
+{"SPRITE":{"name":"34","x":0,"y":334,"w":389,"h":273,"rotated":false}},
+{"SPRITE":{"name":"35","x":356,"y":0,"w":397,"h":292,"rotated":false}},
+{"SPRITE":{"name":"36","x":0,"y":0,"w":354,"h":332,"rotated":false}},
+{"SPRITE":{"name":"37","x":736,"y":875,"w":167,"h":94,"rotated":false}},
+{"SPRITE":{"name":"38","x":616,"y":875,"w":52,"h":105,"rotated":false}},
+{"SPRITE":{"name":"39","x":670,"y":875,"w":64,"h":104,"rotated":false}},
+{"SPRITE":{"name":"40","x":122,"y":1125,"w":69,"h":72,"rotated":false}},
+{"SPRITE":{"name":"41","x":193,"y":1125,"w":182,"h":69,"rotated":false}},
+{"SPRITE":{"name":"42","x":636,"y":1125,"w":127,"h":60,"rotated":false}},
+{"SPRITE":{"name":"43","x":467,"y":609,"w":470,"h":259,"rotated":false}},
+{"SPRITE":{"name":"44","x":0,"y":875,"w":513,"h":248,"rotated":false}},
+{"SPRITE":{"name":"45","x":0,"y":609,"w":465,"h":264,"rotated":false}},
+{"SPRITE":{"name":"46","x":515,"y":875,"w":99,"h":118,"rotated":false}}
+]},
+"meta":{"app":"Shadow Engine FLA conversion","version":"1","image":"spritemap2.png","format":"RGBA8888","size":{"w":944,"h":1204},"resolution":"1"}}

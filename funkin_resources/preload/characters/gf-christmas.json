@@ -4,7 +4,7 @@
 			"loop": false,
 			"offsets": [
 				1,
-				0
+				-24
 			],
 			"anim": "cheer",
 			"fps": 24,
@@ -15,7 +15,7 @@
 			"loop": false,
 			"offsets": [
 				-2,
-				-21
+				-26
 			],
 			"anim": "sad",
 			"fps": 24,
@@ -81,7 +81,7 @@
 			"loop": false,
 			"offsets": [
 				1,
-				0
+				-24
 			],
 			"anim": "combo50",
 			"fps": 24,
@@ -92,12 +92,116 @@
 			"loop": false,
 			"offsets": [
 				-2,
-				-21
+				-26
 			],
 			"anim": "drop70",
 			"fps": 24,
 			"name": "gf sad",
 			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				-2,
+				-26
+			],
+			"anim": "scared",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF FEAR ",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				-20
+			],
+			"anim": "singUP",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF Up Note",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				-40
+			],
+			"anim": "singDOWN",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF Down Note",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				-11
+			],
+			"anim": "singLEFT",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF left note",
+			"indices": []
+		},
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				-15
+			],
+			"anim": "singRIGHT",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF Right Note",
+			"indices": []
+		},
+		{
+			"loop": true,
+			"offsets": [
+				0,
+				-32
+			],
+			"anim": "hairBlow",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF Dancing Beat Hair blowing",
+			"indices": [
+				0,
+				1,
+				2,
+				3
+			]
+		},
+		{
+			"loop": false,
+			"offsets": [
+				0,
+				-9
+			],
+			"anim": "hairFall",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF Dancing Beat Hair Landing",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
+			]
 		}
 	],
 	"no_antialiasing": false,

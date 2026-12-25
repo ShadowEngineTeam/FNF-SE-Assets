@@ -8,7 +8,7 @@
 			"loop": false,
 			"isFrameLabel": false,
 			"fps": 24,
-			"anim": "Cheer",
+			"anim": "cheer",
 			"indices": [],
 			"name": "GF Cheer"
 		},
@@ -115,6 +115,110 @@
 			"anim": "drop70",
 			"indices": [],
 			"name": "gf sad"
+		},
+		{
+			"offsets": [
+				0,
+				-11
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "singUP",
+			"indices": [],
+			"name": "GF Up Note"
+		},
+		{
+			"offsets": [
+				0,
+				-31
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "singDOWN",
+			"indices": [],
+			"name": "GF Down Note"
+		},
+		{
+			"offsets": [
+				0,
+				-2
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "singLEFT",
+			"indices": [],
+			"name": "GF left note"
+		},
+		{
+			"offsets": [
+				0,
+				-6
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "singRIGHT",
+			"indices": [],
+			"name": "GF Right Note"
+		},
+		{
+			"offsets": [
+				45,
+				-23
+			],
+			"loop": true,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "hairBlow",
+			"indices": [
+				0,
+				1,
+				2,
+				3
+			],
+			"name": "GF Dancing Beat Hair blowing"
+		},
+		{
+			"offsets": [
+				0,
+				0
+			],
+			"loop": false,
+			"isFrameLabel": false,
+			"fps": 24,
+			"anim": "hairFall",
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13
+			],
+			"name": "GF Dancing Beat Hair Landing"
+		},
+		{
+			"loop": false,
+			"offsets": [
+				5,
+				-84
+			],
+			"anim": "duck",
+			"fps": 24,
+			"isFrameLabel": false,
+			"name": "GF Duck",
+			"indices": []
 		}
 	],
 	"vocals_file": "gf",

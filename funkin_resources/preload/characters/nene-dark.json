@@ -261,6 +261,106 @@
 			"anim": "drop70",
 			"loop": false,
 			"name": "laughing nene"
+		},
+		{
+			"isFrameLabel": false,
+			"offsets": [
+				0,
+				-3
+			],
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				0,
+				1,
+				2,
+				3
+			],
+			"fps": 24,
+			"anim": "hairBlow",
+			"loop": false,
+			"name": "Nene Hair Blowing"
+		},
+		{
+			"isFrameLabel": false,
+			"offsets": [
+				0,
+				-3
+			],
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14,
+				15,
+				16
+			],
+			"fps": 24,
+			"anim": "hairFall",
+			"loop": false,
+			"name": "Nene Hair Blowing"
+		},
+		{
+			"isFrameLabel": false,
+			"offsets": [
+				-100,
+				34
+			],
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				0,
+				1,
+				2,
+				3
+			],
+			"fps": 24,
+			"anim": "hairBlowKnife",
+			"loop": false,
+			"name": "knife high held hair blowing"
+		},
+		{
+			"isFrameLabel": false,
+			"offsets": [
+				-100,
+				34
+			],
+			"indices": [
+				0,
+				1,
+				2,
+				3,
+				4,
+				5,
+				6,
+				7,
+				8,
+				9,
+				10,
+				11,
+				12,
+				13,
+				14
+			],
+			"fps": 24,
+			"anim": "hairFallKnife",
+			"loop": false,
+			"name": "knife high held hair blowing"
 		}
 	],
 	"vocals_file": "",
