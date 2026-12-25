@@ -96,7 +96,7 @@ function onCreate(){
 	insert(members.indexOf(gfGroup), mist3);
 
 	
-	var limoDrive = new BGSprite("stages/limo/erect/limoDrive", -128, 528, 1, 1, ["Limo stage"], true);
+	var limoDrive = new BGSprite("stages/limo/erect/limoDrive", -120, 520, 1, 1, ["Limo stage"], true);
 	insert(members.indexOf(gfGroup) + 1, limoDrive);
 	
 	remove(game.boyfriendGroup);

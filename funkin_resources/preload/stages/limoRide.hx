@@ -57,7 +57,7 @@ function onCreate(){
 	}
 	insert(members.indexOf(gfGroup), henchmenGroup);
 	
-	var limoDrive:BGSprite = new BGSprite("stages/limo/limoDrive", -128, 528, 1, 1, ["Limo stage"], true);
+	var limoDrive:BGSprite = new BGSprite("stages/limo/limoDrive", -121, 518, 1, 1, ["Limo stage"], true);
 	insert(members.indexOf(gfGroup) + 1, limoDrive);
 	
 	remove(game.boyfriendGroup);
