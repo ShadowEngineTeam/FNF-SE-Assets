@@ -1,5 +1,5 @@
 {
-"AN":{"N":"GF_ass_sets_TA-Export","SN":"GF ALL ANIMS CAR","TL":{"L":[{"LN":"Layer_2","FR":[{"N":"Idle","I":0,"DU":30,"E":[]},{"N":"Duck","I":30,"DU":4,"E":[]}]},{"LN":"Layer_1","FR":[{"I":0,"DU":30,"E":[{"SI":{"SN":"GF Dancing Beat Hair blowing CAR","FF":0,"ST":"G","TRP":{"x":245.3,"y":14.2},"LP":"LP","MX":[1,0,0,1,0,0]}}]},{"I":30,"DU":4,"E":[{"SI":{"SN":"GF Duck","FF":0,"ST":"G","TRP":{"x":202.05,"y":44.45},"LP":"LP","MX":[1,0,0,1,0,0]}}]},{"I":34,"DU":4,"E":[{"SI":{"SN":"GF Duck Hair Blowing","FF":0,"ST":"G","TRP":{"x":0,"y":0},"LP":"LP","MX":[1,0,0,1,0,0]}}]}]}]}},
+"AN":{"N":"GF_ass_sets_TA-Export","SN":"GF ALL ANIMS CAR","TL":{"L":[{"LN":"Layer_2","FR":[{"N":"Idle","I":0,"DU":30,"E":[]},{"N":"Duck","I":30,"DU":4,"E":[]}]},{"LN":"Layer_1","FR":[{"I":0,"DU":30,"E":[{"SI":{"SN":"GF Dancing Beat Hair blowing CAR","FF":0,"ST":"G","TRP":{"x":245.3,"y":14.2},"LP":"LP","MX":[0.01,0,0,0.01,0,0]}}]},{"I":30,"DU":4,"E":[{"SI":{"SN":"GF Duck","FF":0,"ST":"G","TRP":{"x":202.05,"y":44.45},"LP":"LP","MX":[0.01,0,0,0.01,0,0]}}]},{"I":34,"DU":4,"E":[{"SI":{"SN":"GF Duck Hair Blowing","FF":0,"ST":"G","TRP":{"x":0,"y":0},"LP":"LP","MX":[0.01,0,0,0.01,776,645]}}]}]}]}},
 "SD":{
 "S":[
 {
