@@ -148,7 +148,7 @@ function updateDodge(){
 		}
 	}
 	if (#if FEATURE_MOBILE_CONTROLS game.mobileControls.buttonExtra.justPressed || #end FlxG.keys.justPressed.SPACE || game.cpuControlled) didDodge = true;
-	if (didDodge) warning.visible = false;
+	if (didDodge && !game.cpuControlled) warning.visible = false;
 
 	if (untilHit <= (didDodge ? 0 : -lateDodgeTime)) {
 		doHit = true;
