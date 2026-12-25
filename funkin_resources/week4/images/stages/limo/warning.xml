@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="warning.png">
+	<SubTexture name="warning0000" x="2" y="2" width="224" height="204"/>
+	<SubTexture name="warning0001" x="230" y="2" width="224" height="204"/>
+	<SubTexture name="warning0002" x="458" y="2" width="224" height="204"/>
+</TextureAtlas>
