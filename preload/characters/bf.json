@@ -179,6 +179,17 @@
 			"isFrameLabel": false,
 			"name": "fake out death BF",
 			"indices": []
+		},
+		{
+			"offsets": [
+				19,
+				39
+			],
+			"loop": false,
+			"fps": 24,
+			"anim": "hurt",
+			"indices": [],
+			"name": "BF hit"
 		}
 	],
 	"gameover": {
