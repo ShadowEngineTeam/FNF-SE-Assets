@@ -7,7 +7,7 @@ var snowWidth:Float = FlxG.width;
 var snowHeight:Float = FlxG.height;
 var timePerSnew:Float = 0.05;
 var timer:Float = 0;
-var graphic = Paths.image("stages/philly/particle");
+var graphic = Paths.image("stages/christmas/particle");
 function onCreate() {
 	snewBehind = new FlxSpriteGroup();
 	insert(members.indexOf(gfGroup), snewBehind);
