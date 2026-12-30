@@ -52,7 +52,7 @@ function onCreate(){
 	
 	insert(members.indexOf(gfGroup), gradient);
 	if(!ClientPrefs.data.lowQuality) 
-		insert(members.indexOf(gfGroup), group);
+		insert(members.indexOf(gfGroup), particleGroup);
 	
 	var street = new BGSprite("stages/philly/erect/street", -299, 144);
 	insert(members.indexOf(gfGroup), street);
