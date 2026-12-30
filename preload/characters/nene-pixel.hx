@@ -1,9 +1,9 @@
-import funkin.vis.dsp.SpectralAnalyzer;
+import backend.audio.SoundLevels;
 import objects.BGSprite;
 import shaders.AdjustColorShader;
 import flixel.math.FlxAngle;
 
-var analyzer:SpectralAnalyzer;
+var sound = new SoundLevels(7);
 var add:Bool = false;
 var neneAbot:FlxSprite;
 var neneAbotBack:FlxSprite;
@@ -57,21 +57,6 @@ function onCreate()
 	game.startHScriptsNamed("characters/nene-knife");
 }
 
-var levels = [
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0}
-];
-
-function onSongStart()
-{
-	initAudioSource();
-}
-
 var curTarget = 1;
 
 function onUpdate(elapsed)
@@ -104,33 +89,15 @@ function onUpdate(elapsed)
 	visSystem.setPosition(neneAbot.x - 180, neneAbot.y - 50);
 	neneAbotHead.setPosition(neneAbot.x - 325, neneAbot.y + 70);
 	neneAbotBack.setPosition(neneAbot.x - 60, neneAbot.y);
-	if (analyzer == null && FlxG.sound.music != null && FlxG.sound.music._source != null)
-		initAudioSource();
-	if (analyzer != null)
-		levels = analyzer.getLevels();
-
-	// SpectralAnalyzer is volume independent now, so handle silence here
-	var silent = FlxG.sound.volume == 0 || FlxG.sound.muted;
+	var levels = sound.update();
 	for (i in 0...visSystem.length)
 	{
 		var vis = visSystem.members[i];
-		var animFrame = silent ? 0 : Math.round(levels[i].value * 5);
+		var animFrame = Math.round(levels[i] * 5);
 		vis.visible = animFrame > 0;
 		animFrame = Math.floor(Math.max(0, Math.min(5, animFrame)));
 		vis.animation.curAnim.curFrame = Math.abs(animFrame - 5);
 	}
-}
-
-function initAudioSource()
-{
-	// flixel fork: FlxSound no longer has a SoundChannel (_channel), it keeps the lime AudioSource in _source
-	var src = FlxG.sound.music != null ? FlxG.sound.music._source : null;
-	if (src == null)
-		return;
-	if (analyzer != null)
-		analyzer.dispose();
-
-	analyzer = new SpectralAnalyzer(src, 7, 0.1, 40);
 }
 
 function onBeatHit()
@@ -190,9 +157,5 @@ function applyAbotColorAdjustShader()
 
 function onDestroy()
 {
-	if (analyzer != null)
-	{
-		analyzer.dispose();
-		analyzer = null;
-	}
+	sound.destroy();
 }

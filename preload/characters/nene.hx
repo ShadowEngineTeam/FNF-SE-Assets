@@ -1,4 +1,4 @@
-import funkin.vis.dsp.SpectralAnalyzer;
+import backend.audio.SoundLevels;
 import backend.CoolUtil;
 import animate.FlxAnimate;
 import objects.BGSprite;
@@ -6,7 +6,7 @@ import shaders.AdjustColorShader;
 
 var vizAdjustColor:AdjustColorShader;
 var abotTextureSwapShader:FlxRuntimeShader;
-var analyzer:SpectralAnalyzer;
+var sound = new SoundLevels(7);
 var add:Bool = false;
 var neneAbot:FlxAnimate;
 var neneAbotDark:FlxAnimate;
@@ -56,21 +56,6 @@ function onCreate()
 	-- holding knife
 	-- throw at pico (I lazy to do)
 */
-var levels = [
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0},
-	{value: 0}
-];
-
-function onSongStart()
-{
-	initAudioSource();
-}
-
 var curTarget = 1;
 
 function onUpdatePost(elapsed)
@@ -107,17 +92,11 @@ function onUpdatePost(elapsed)
 	eyeWhites.setPosition(neneAbot.x + 40, neneAbot.y + 230);
 	pupil.setPosition(neneAbot.x + 50, neneAbot.y + 238);
 	stereoBG.setPosition(neneAbot.x + 150, neneAbot.y + 30);
-	if (analyzer == null && FlxG.sound.music != null && FlxG.sound.music._source != null)
-		initAudioSource();
-	if (analyzer != null)
-		levels = analyzer.getLevels();
-
-	// SpectralAnalyzer is volume independent now, so handle silence here
-	var silent = FlxG.sound.volume == 0 || FlxG.sound.muted;
+	var levels = sound.update();
 	for (i in 0...visSystem.length)
 	{
 		var vis = visSystem.members[i];
-		var animFrame = silent ? 0 : Math.round(levels[i].value * 5);
+		var animFrame = Math.round(levels[i] * 5);
 		vis.visible = animFrame > 0;
 		animFrame = Math.floor(Math.max(0, Math.min(5, animFrame)));
 		vis.animation.curAnim.curFrame = Math.abs(animFrame - 5);
@@ -161,18 +140,6 @@ function opponentNoteHit(note)
 function noteMiss(note)
 	moveByNoteKind(note.noteType);
 
-function initAudioSource()
-{
-	// flixel fork: FlxSound no longer has a SoundChannel (_channel), it keeps the lime AudioSource in _source
-	var src = FlxG.sound.music != null ? FlxG.sound.music._source : null;
-	if (src == null)
-		return;
-	if (analyzer != null)
-		analyzer.dispose();
-
-	analyzer = new SpectralAnalyzer(src, 7, 0.1, 40);
-}
-
 function onBeatHit()
 {
 	neneAbot.anim.play("idle", true, false, 1);
@@ -209,11 +176,7 @@ function applyDarkAbot(character:Character)
 
 function onDestroy()
 {
-	if (analyzer != null)
-	{
-		analyzer.dispose();
-		analyzer = null;
-	}
+	sound.destroy();
 
 	FlxG.signals.postUpdate.remove(updateDarkAlpha);
 }
