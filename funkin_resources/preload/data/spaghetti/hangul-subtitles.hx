@@ -11,6 +11,8 @@ function onCreatePost()
 
 	var top:Bool = main.alignment == 'top';
 	hangul = new Subtitles(0, top ? 89 : 189, main.alignment, Paths.font('NotoSansKR-Bold.otf'));
+	if (!top)
+		main.asideGap = 64; // Shouts go above both
 	hangul.cameras = [game.camOther];
 	add(hangul);
 }
