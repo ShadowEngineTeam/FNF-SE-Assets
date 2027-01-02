@@ -44,7 +44,6 @@ jobs:
   bc:
     needs: plan
     if: needs.plan.outputs.bc_count != '0'
-    # Compressonator needs OpenEXR 2.5, which newer Ubuntu releases don't package.
     runs-on: ubuntu-22.04
     strategy:
       fail-fast: false
