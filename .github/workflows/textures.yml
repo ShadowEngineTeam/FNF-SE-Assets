@@ -136,15 +136,16 @@ jobs:
           path: ${{ runner.temp }}/out
 
   # Runs after failures too: finished textures are kept, the rest are retried next time.
-  pull-request:
+  commit:
     needs: [plan, bc, astc]
     if: ${{ !cancelled() && needs.plan.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      pull-requests: write
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 50
       - name: Get the converters from the engine
         uses: actions/checkout@v7
         with:
@@ -159,19 +160,14 @@ jobs:
       - run: python3 ".engine/gpu_texture_generator/build.py" collect
         env:
           OUT: ${{ runner.temp }}/out
-      - name: Open a pull request
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit and push
         run: |
           git add -A -- '*.dds' '*.astc' .github/textures/hashes.json
           if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
-          branch="textures/$GITHUB_REF_NAME"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$branch"
           git commit -m "Update compressed textures"
-          git push -f origin "$branch"
-          if [ -z "$(gh pr list --head "$branch" --json number --jq '.[]')" ]; then
-            gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title "Update compressed textures" \
-              --body "Made by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Check its warnings for textures over the quality limit."
-          fi
+          # The branch may have moved during a long run.
+          git fetch --depth 50 origin "$GITHUB_REF_NAME"
+          git rebase "origin/$GITHUB_REF_NAME"
+          git push origin "HEAD:$GITHUB_REF_NAME"
