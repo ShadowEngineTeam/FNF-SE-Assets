@@ -1,0 +1,134 @@
+name: Textures
+
+on:
+  push:
+    branches: [main]
+    paths: ["**/images-png/**", "mobile-images/png/**"]
+  workflow_dispatch:
+    inputs:
+      all:
+        description: Redo every texture, not only changed PNGs
+        type: boolean
+        default: false
+
+concurrency:
+  group: textures-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  ALL: ${{ inputs.all }}
+  ASTCENC: 5.7.1
+  COMPRESSONATOR: 4.6.0
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      bc: ${{ steps.plan.outputs.bc }}
+      bc_count: ${{ steps.plan.outputs.bc_count }}
+      astc: ${{ steps.plan.outputs.astc }}
+      astc_count: ${{ steps.plan.outputs.astc_count }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -m unittest discover -s .github/textures -p test_build.py
+      - id: plan
+        run: python3 .github/textures/build.py plan | tee -a "$GITHUB_OUTPUT"
+
+  bc:
+    needs: plan
+    if: needs.plan.outputs.bc_count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.bc) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy pillow
+      - name: Get Compressonator
+        run: |
+          mkdir -p "$RUNNER_TEMP/compressonator" .github/textures/compressonatorcli
+          curl -fsSL "https://github.com/GPUOpen-Tools/compressonator/releases/download/V$COMPRESSONATOR/compressonatorcli_linux_x86_64_$COMPRESSONATOR.tar.gz" | tar -xz -C "$RUNNER_TEMP/compressonator"
+          tool=$(find "$RUNNER_TEMP/compressonator" -name compressonatorcli -type f | head -n 1)
+          test -n "$tool"
+          chmod +x "$tool"
+          # The release's launcher may have no shebang, which only a shell can start.
+          printf '#!/bin/bash\nexec bash -c '\''"$0" "$@"'\'' "%s" "$@"\n' "$tool" > .github/textures/compressonatorcli/compressonatorcli
+          chmod +x .github/textures/compressonatorcli/compressonatorcli
+      - run: python .github/textures/build.py convert bc ${{ matrix.shard }} ${{ needs.plan.outputs.bc_count }}
+        env:
+          OUT: ${{ runner.temp }}/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: textures-bc-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+
+  astc:
+    needs: plan
+    if: needs.plan.outputs.astc_count != '0'
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.astc) }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install numpy pillow
+      - name: Get astcenc
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/astcenc.zip" "https://github.com/ARM-software/astc-encoder/releases/download/$ASTCENC/astcenc-$ASTCENC-linux-x64.zip"
+          unzip -j "$RUNNER_TEMP/astcenc.zip" '*astcenc-avx2' -d "$RUNNER_TEMP"
+          install -m 755 "$RUNNER_TEMP/astcenc-avx2" .github/textures/astcenc
+      - run: python .github/textures/build.py convert astc ${{ matrix.shard }} ${{ needs.plan.outputs.astc_count }}
+        env:
+          OUT: ${{ runner.temp }}/out
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: textures-astc-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out
+
+  # Runs after failures too: finished textures are kept, the rest are retried next time.
+  pull-request:
+    needs: [plan, bc, astc]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: textures-*
+          merge-multiple: true
+          path: ${{ runner.temp }}/out
+      - run: python3 .github/textures/build.py collect
+        env:
+          OUT: ${{ runner.temp }}/out
+      - name: Open a pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git add -A -- '*.dds' '*.astc' .github/textures/hashes.json
+          if git diff --cached --quiet; then echo "Nothing changed"; exit 0; fi
+          branch="textures/$GITHUB_REF_NAME"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$branch"
+          git commit -m "Update compressed textures"
+          git push -f origin "$branch"
+          if [ -z "$(gh pr list --head "$branch" --json number --jq '.[]')" ]; then
+            gh pr create --base "$GITHUB_REF_NAME" --head "$branch" --title "Update compressed textures" \
+              --body "Made by $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. Check its warnings for textures over the quality limit."
+          fi
